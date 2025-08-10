@@ -1,3 +1,4 @@
+import * as Font from 'expo-font';
 import { Stack } from "expo-router";
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from "react";
@@ -13,6 +14,11 @@ export default function RootLayout() {
     async function prepare() {
       try {
         // We will have assets here
+        await Font.loadAsync({
+          'Switzer-Light': require('../assets/fonts/otf/Switzer-Light.otf'),
+          'Switzer-Regular': require('../assets/fonts/otf/Switzer-Regular.otf'),
+          'Switzer-Medium': require('../assets/fonts/otf/Switzer-Medium.otf'),
+        });
       } catch (error) {
         console.warn("Error loading assets: ", error)
       } finally {
@@ -35,7 +41,7 @@ export default function RootLayout() {
     >
       <Stack.Screen name="launch" options = {{ title: "Launch"}} />
       <Stack.Screen name="index" options ={{ title: "Index"}} />
-      <Stack.Screen name="welcome" options ={{ title: "Welcome"}} />
+      <Stack.Screen name="welcome" options ={{ title: "Welcome", animation: 'fade', animationDuration: 1200}} />
     </Stack>
   )
 }
